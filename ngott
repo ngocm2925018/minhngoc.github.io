@@ -1,0 +1,616 @@
+Chào bạn, tôi là một chuyên gia thiết kế website. Với yêu cầu của bạn, tôi sẽ tạo ra một trang web **Portfolio (Hồ sơ năng lực)** theo phong cách **Modern Minimalist (Hiện đại & Tối giản)**. Phong cách này giúp làm nổi bật nội dung và tạo cảm giác chuyên nghiệp cho Minh Ngọc.
+
+Dưới đây là mã nguồn hoàn chỉnh (HTML, CSS và một chút JavaScript) được gộp chung vào một file để bạn dễ dàng sử dụng.
+
+### Tính năng của trang web này:
+1.  **Responsive:** Hiển thị tốt trên cả điện thoại và máy tính.
+2.  **Hiệu ứng mượt mà:** Smooth scrolling và hiệu ứng hover.
+3.  **Bố cục chuẩn:** Gồm các phần: Giới thiệu, Về tôi, Kỹ năng, Dự án, và Liên hệ.
+
+### Mã nguồn (Copy và lưu thành file `index.html`)
+
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minh Ngọc - Personal Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #2c3e50; /* Màu xanh đậm */
+            --accent-color: #e74c3c;  /* Màu đỏ cam tạo điểm nhấn */
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .section-title span {
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 0 auto;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--white);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img img {
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* --- SKILLS SECTION --- */
+        .skills {
+            background: var(--bg-light);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-item {
+            background: var(--white);
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-item i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .skill-item h4 {
+            margin-bottom: 10px;
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .contact .section-title h2 {
+            color: var(--white);
+        }
+
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 8px;
+            min-width: 250px;
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            color: var(--primary-color);
+            border-radius: 50%;
+            line-height: 40px;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-color);
+            color: var(--white);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #1a252f;
+            color: #ccc;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                right: 0;
+                top: 70px;
+                background: var(--white);
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                transform: translateX(100%);
+                transition: var(--transition);
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-img {
+                order: -1; /* Ảnh lên trên text trên mobile */
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Minh <span>Ngọc</span></div>
+                <ul class="nav-links">
+                    <li><a href="#home">Trang chủ</a></li>
+                    <li><a href="#about">Về tôi</a></li>
+                    <li><a href="#skills">Kỹ năng</a></li>
+                    <li><a href="#portfolio">Dự án</a></li>
+                    <li><a href="#contact">Liên hệ</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Xin chào, tôi là Minh Ngọc</h1>
+            <p>Chuyên viên Thiết kế & Phát triển Website Sáng tạo</p>
+            <a href="#portfolio" class="btn">Xem Dự Án Của Tôi</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Về Tôi</h2>
+                <span></span>
+            </div>
+            <div class="about-content">
+                <div class="about-img">
+                    <!-- Placeholder ảnh cá nhân -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Minh Ngọc">
+                </div>
+                <div class="about-text">
+                    <h3>Tôi là Minh Ngọc, một người đam mê sáng tạo.</h3>
+                    <p>Với hơn 5 năm kinh nghiệm trong lĩnh vực thiết kế và phát triển web, tôi luôn tìm kiếm sự hoàn hảo trong từng pixel. Tôi tin rằng một trang web không chỉ cần đẹp mà còn phải mang lại trải nghiệm tuyệt vời cho người dùng.</p>
+                    <p>Sở trường của tôi là xây dựng giao diện người dùng (UI/UX) và lập trình Front-end. Tôi luôn cập nhật những công nghệ mới nhất để áp dụng vào các dự án của mình.</p>
+                    
+                    <div style="margin-top: 20px;">
+                        <p><strong>Tên:</strong> Minh Ngọc</p>
+                        <p><strong>Email:</strong> contact@minhngoc.com</p>
+                        <p><strong>Địa chỉ:</strong> Hà Nội, Việt Nam</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kỹ Năng</h2>
+                <span></span>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <i class="fab fa-html5"></i>
+                    <h4>HTML5 & CSS3</h4>
+                    <p>Xây dựng cấu trúc web chuẩn SEO và hiện đại.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-js"></i>
+                    <h4>JavaScript</h4>
+                    <p>Tạo hiệu ứng động và xử lý logic phía client.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-paint-brush"></i>
+                    <h4>UI/UX Design</h4>
+                    <p>Thiết kế giao diện thân thiện, trải nghiệm mượt mà.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-wordpress"></i>
+                    <h4>WordPress</h4>
+                    <p>Phát triển theme và plugin theo yêu cầu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dự Án Tiêu Biểu</h2>
+                <span></span>
+            </div>
+            <div class="portfolio-grid">
+                <!-- Dự án 1 -->
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Project 1">
+                    <div class="portfolio-overlay">
+                        <h3>Website Thương Mại</h3>
+                        <p>Thiết kế & Lập trình</p>
+                    </div>
+                </div>
+                <!-- Dự án 2 -->
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Project 2">
+                    <div class="portfolio-overlay">
+                        <h3>Ứng Dụng Quản Lý</h3>
+                        <p>UI/UX Design</p>
+                    </div>
+                </div>
+                <!-- Dự án 3 -->
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Project 3">
+                    <div class="portfolio-overlay">
+                        <h3>Landing Page Sự Kiện</h3>
+                        <p>Frontend Development</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Liên Hệ</h2>
+                <span></span>
+            </div>
+            <div class="contact-content">
+                <p style="margin-bottom: 40px; max-width: 600px;">Bạn có ý tưởng cho một dự án mới? Hãy liên hệ với tôi ngay hôm nay để chúng ta cùng biến ý tưởng đó thành hiện thực.</p>
+                
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>minhngoc@email.com</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-phone"></i>
+                        <h4>Điện Thoại</h4>
+                        <p>+84 90 123 4567</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Minh Ngọc. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Script -->
+    <script>
+        // Xử lý menu trên mobile
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Đóng menu khi click vào link
+        document.querySelectorAll('.nav-links li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Hiệu ứng đổi màu header khi cuộn
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.2)";
+            } else {
+                header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+            }
+        });
+    </script>
+</body>
+</html>
+```
+
+### Hướng dẫn tùy chỉnh cho "MINH NGỌC":
+
+1.  **Thay đổi ảnh:**
+    *   Tìm thẻ `<img>` trong phần `#about`. Hãy thay đường dẫn `src="..."` bằng đường dẫn ảnh chân dung thật của bạn (bạn có thể upload lên Google Drive công khai hoặc Imgur rồi lấy link).
+    *   Thay đổi ảnh nền ở class `.hero` trong phần CSS (đoạn `background: linear-gradient...`).
+
+2.  **Thay đổi nội dung:**
+    *   Sửa các đoạn văn bản trong thẻ `<p>`, `<h1>`, `<h3>` để phù hợp với chuyên môn thực tế của bạn (ví dụ: thay "Chuyên viên thiết kế" bằng "Kế toán", "Marketing", v.v...).
+    *   Trong phần `#contact`, hãy sửa lại email và số điện thoại thật.
+
+3.  **Màu sắc:**
+    *   Nếu bạn thích màu khác (ví dụ màu Xanh lá hoặc Tím), hãy kéo lên đầu phần `<style>`, tìm `:root` và thay đổi mã màu của `--primary-color` và `--accent-color`.
+
+Bạn chỉ cần lưu đoạn mã trên thành file `index.html` và mở bằng trình duyệt (Chrome, Safari, Edge) là có thể xem ngay! Chúc bạn có một website ưng ý.
